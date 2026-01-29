@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethereum Activity Predictor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Ethereum Activity Predictor</h1>
+        <p>
+          Analyze Ethereum-only activity data, visualize trends, and generate simple
+          buy/sell points from moving averages.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Input Ethereum Activity</h2>
+        <p class="hint">
+          Paste a list of prices (one per line) or upload a CSV with a <strong>price</strong>
+          column. The app will calculate short/long moving averages and suggest buy/sell points.
+        </p>
+        <div class="input-grid">
+          <textarea id="priceInput" placeholder="Example:\n1820\n1825\n1817\n1835"></textarea>
+          <div class="controls">
+            <label class="file-input">
+              <input id="csvInput" type="file" accept=".csv" />
+              Upload CSV
+            </label>
+            <button id="analyzeBtn">Analyze</button>
+            <button id="resetBtn" class="secondary">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Chart Analysis</h2>
+        <canvas id="ethChart" aria-label="Ethereum analysis chart"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Signals</h2>
+        <div id="signals" class="signals"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        This demo app uses simple moving averages and does not constitute financial advice.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
